@@ -1,6 +1,6 @@
 #pragma once
 
-int counter = 0;
+inline int counter = 0;
 
 template <typename T>
     requires(!std::is_void_v<T>)
