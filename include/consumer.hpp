@@ -6,7 +6,6 @@ struct Request {
     char *buffer{nullptr};
     size_t buffer_size{0};
     Task<Request *> task;
-    std::atomic_bool is_ready{false};
     bool is_last{false};
 
     Request() = default;
@@ -17,8 +16,6 @@ struct Request {
         buffer_size = other.buffer_size;
         other.buffer_size = 0;
         task = std::move(other.task);
-        // TODO: think about memory order
-        is_ready = other.is_ready.load();
         is_last = other.is_last;
     };
 };
