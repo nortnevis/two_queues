@@ -1,6 +1,6 @@
 #include <consumer.hpp>
 
-void complete_request(Request* req) {
+void complete_request(Request *req) {
     if (req->task.coro_handle) {
         std::print("Resuming coro. tId: {}\n", std::this_thread::get_id());
         req->task.coro_handle.resume();
@@ -9,13 +9,13 @@ void complete_request(Request* req) {
     }
 }
 
-int main(int argc, char* argv[]) {
-    try{
+int main(int argc, char *argv[]) {
+    try {
         std::cout << "Start" << std::endl;
         Consumer consumer;
         std::string cmd;
         // std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        while(true) {
+        while (true) {
             std::cout << "\nEnter 'q' or 'quit' to finish the program" << std::endl;
             std::cout << "Enter command in format: <seconds_to_aio_wait> <some_text>" << std::endl;
             std::getline(std::cin, cmd);
@@ -25,7 +25,7 @@ int main(int argc, char* argv[]) {
             if (cmd.empty()) [[unlikely]] {
                 continue;
             }
-            
+
             std::string_view view = cmd;
             size_t pos = view.find_first_of(" ");
             if (pos == 0) {
@@ -42,14 +42,14 @@ int main(int argc, char* argv[]) {
                 continue;
             }
             std::chrono::duration<int> duration{std::chrono::seconds{5}};
-            
+
             auto payload = view.substr(pos);
 
             std::print("Creating request. tId: {}\n", std::this_thread::get_id());
             auto req = consumer.create_request();
 
             // Simple processing...
-            memcpy(req->buffer, payload.data(), std::min(req->buffer_size, payload.size()));                
+            memcpy(req->buffer, payload.data(), std::min(req->buffer_size, payload.size()));
             complete_request(req);
         }
     } catch (const std::exception &e) {

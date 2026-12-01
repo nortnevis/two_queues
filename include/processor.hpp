@@ -16,17 +16,17 @@
 
 class Processor {
 public:
-  void process() {
-    while (true) {
-      const auto &it = m_data_queue.begin();
-      m_data_queue.pop();
+    void process() {
+        while (true) {
+            const auto &it = m_data_queue.begin();
+            m_data_queue.pop();
+        }
     }
-  }
 
-  void push_data(Data *data) {};
-  void push_request(Request *req) {};
+    void push_data(Data *data) {};
+    void push_request(Request *req) {};
 
 private:
-  Queue<Data *> m_data_queue;
-  Queue<Request *> m_request_queue;
+    Queue<Data *> m_data_queue;
+    Queue<Request *> m_request_queue;
 };

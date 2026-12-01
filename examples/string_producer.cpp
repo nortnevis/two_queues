@@ -1,7 +1,6 @@
 #include <producer.hpp>
 
-
-int main(int argc, char* argv[]) {
+int main(int argc, char *argv[]) {
     std::cout << "Start" << std::endl;
     Producer generator;
     int num_of_strings = 10;
