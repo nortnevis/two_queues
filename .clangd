@@ -1,9 +1,15 @@
 CompileFlags:
-  Add: [-std=c++23, -Wall]
-  CompilationDatabase: "build/ninja-debug"
-
+  CompilationDatabase: build/debug
 Diagnostics:
   UnusedIncludes: Strict
-
-Index:
-  Background: Build
+Completion:
+  HeaderInsertion: Never
+InlayHints:
+  Enabled: true
+  DeducedTypes: true
+  TypeNameLimit: 24
+---
+If:
+  PathMatch: pch/pch\.hpp
+Diagnostics:
+  UnusedIncludes: None
